@@ -1,3 +1,35 @@
+/*
+===============================================================================
+Stored Procedure: bronze.load_bronze
+===============================================================================
+Purpose:
+    Loads raw data from the source CSV files into the Bronze layer tables of
+    the DataWarehouse database (first stage of the Medallion architecture).
+
+What it does:
+    1. Truncates each Bronze table so the load is a full refresh (no duplicates
+       if the procedure is run more than once).
+    2. Bulk inserts data from the CSV files into the tables, skipping the
+       header row (FIRSTROW = 2) and using a comma as the field separator.
+    3. Loads data from two source systems:
+         - CRM: cust_info, prd_info, sales_details
+         - ERP: CUST_AZ12, LOC_A101, PX_CAT_G1V2
+    4. Prints the load duration (in seconds) for the CRM tables.
+    5. Catches any error during loading and prints the error message and
+       error number.
+
+Parameters:
+    None. This procedure does not accept parameters or return any values.
+
+Usage:
+    EXEC bronze.load_bronze;
+
+Notes:
+    - File paths are hardcoded to the local D: drive and must exist on the
+      SQL Server machine.
+    - No transformations are applied here; data is loaded as-is.
+===============================================================================
+*/
 
 use DataWarehouse;
 
